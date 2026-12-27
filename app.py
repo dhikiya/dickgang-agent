@@ -57,7 +57,8 @@ def connector_github(action: str) -> dict:
                           "GitHub key never enters this machine.",
                 "key_on_sprite": False}
     try:
-        req = Request(GATEWAY.rstrip("/") + "/github/" + action,
+        path = "/user/repos?sort=updated&per_page=10" if action == "repos" else "/" + action
+        req = Request(GATEWAY.rstrip("/") + path,
                       headers={"Accept": "application/json"})
         with urlopen(req, timeout=10) as resp:  # noqa: S310 - operator-set URL
             body = resp.read(65536).decode("utf-8", "replace")
